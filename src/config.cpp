@@ -84,9 +84,8 @@ namespace bundler
                     ".yaml", ".toml", ".ini",  ".cfg",   ".conf",  ".xml", ".props", ".targets", ".natvis", ".mk",
                     ".py",   ".sh",   ".bash", ".zsh",   ".ps1",   ".bat", ".cmd",   ".md",      ".txt",    ".rst"};
 
-    c.names = {"Makefile",    "Dockerfile",     "Doxyfile",      "CODEOWNERS",        ".editorconfig",
-               ".gitignore",  ".gitattributes", ".gitmodules",   ".dockerignore",     ".clang-format",
-               ".clang-tidy", ".clangd",        ".cmake-format", ".cmake-format.yaml"};
+    c.names = {"Makefile",      "Dockerfile",    "Doxyfile",    "CODEOWNERS",    ".editorconfig",     ".gitmodules",
+               ".dockerignore", ".clang-format", ".clang-tidy", ".cmake-format", ".cmake-format.yaml"};
 
     c.excluded_prefixes = {"license", "licence", "copying"};
 
