@@ -1,0 +1,52 @@
+{
+  // Everything is optional. Missing keys fall back to the built-in defaults shown here.
+  // Relative paths are resolved against the current working directory (the folder the .exe is run in).
+  // Lists REPLACE the defaults (they are not merged).
+
+  // "project_dir": "C:/path/to/project",   // OPTIONAL: project folder to scan (default: current working directory)
+  // "output_dir": "C:/path/to/output",     // OPTIONAL: where the bundle is written (default: the project directory)
+  "output_name": "project_source_bundle",
+  "max_kb": 0,                 // split into parts of about this size, 0 = single file
+  "max_file_kb": 512,          // skip single files larger than this
+  "dry_run": false,            // only log what would be included, write nothing
+  "log_files": true,           // log every included / skipped file and directory
+
+  "extensions": [
+    ".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".inl", ".ipp", ".tpp", ".ixx", ".cppm", ".proto",
+    ".cmake", ".in", ".json", ".jsonc", ".json5", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".xml",
+    ".props", ".targets", ".natvis", ".mk",
+    ".py", ".sh", ".bash", ".zsh", ".ps1", ".bat", ".cmd",
+    ".md", ".txt", ".rst"
+  ],
+  "names": [
+    "Makefile", "Dockerfile", "Doxyfile", "CODEOWNERS",
+    ".editorconfig", ".gitignore", ".gitattributes", ".gitmodules", ".dockerignore",
+    ".clang-format", ".clang-tidy", ".clangd", ".cmake-format", ".cmake-format.yaml"
+  ],
+  "excluded_prefixes": ["license", "licence", "copying"],
+  // Generated CMake files that are never useful in a bundle (case-insensitive exact names)
+  "excluded_names": [
+    "CMakeCache.txt", "CTestTestfile.cmake", "cmake_install.cmake", "CPackConfig.cmake",
+    "CPackSourceConfig.cmake", "compile_commands.json", "install_manifest.txt", "VSInheritEnvironments.txt"
+  ],
+  // Directory names (case-insensitive) that are never entered, at any depth
+  "skip_dirs": [
+    ".git", "build", "out", ".cache", ".vcpkg", "vcpkg", "vcpkg_installed", "__pycache__", ".venv", "venv",
+    "node_modules", ".vs", ".idea", ".mypy_cache", ".pytest_cache", "Testing",
+    ".cmake", "CMakeFiles", "_deps", ".ccls-cache"
+  ],
+  "skip_dir_prefixes": ["cmake-build-"],
+
+  // Any folder containing CMakeCache.txt is a build tree: never enter it, whatever it is called
+  // (out/build/x64-Debug, build-release, ...).
+  "skip_cmake_build_trees": true,
+  // If the project directory itself is a build tree (e.g. the tool was started from Visual Studio's output folder),
+  // switch to the source folder recorded in its CMakeCache.txt. The bundle is still written to output_dir.
+  "follow_cmake_cache": true,
+
+  "secret_scan": true,         // warn (never block) when a file contains one of these patterns
+  "secret_patterns": [
+    "BEGIN RSA PRIVATE KEY", "BEGIN PRIVATE KEY", "BEGIN OPENSSH PRIVATE KEY",
+    "password=", "passwd=", "api_key", "apikey", "secret_key", "ghp_", "AKIA"
+  ]
+}
