@@ -13,7 +13,7 @@ Relative paths are resolved against the **current working directory** (the folde
 |-----|------|---------|-------------|
 | `project_dir` | string | current working directory | Optional. Project folder to scan. May be absolute or relative to the working directory. (`root` is accepted as an older name.) |
 | `output_dir` | string | the project directory | Folder the bundle is written to (created if missing). |
-| `output_name` | string | `"claude_bundle"` | Output name without extension. Files in the project starting with this name are never bundled. |
+| `output_name` | string | `"project_source_bundle"` | Output name without extension. Files in the project starting with this name are never bundled. |
 | `max_kb` | integer | `0` | Split into parts of about this size (the manifest counts toward the first part). `0` = a single file. A file is never cut in the middle, so a part can exceed the limit if one file is larger. |
 | `max_file_kb` | integer | `512` | Single files larger than this are skipped. |
 | `dry_run` | bool | `false` | Log what would be included but write nothing. |
