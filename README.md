@@ -1,10 +1,9 @@
 # project_bundler
 
 A small C++17 / CMake command-line tool that bundles a project's text files (sources, build files,
-configs, docs) into **one `.txt` file** (or several parts) so you can upload it to an AI assistant.
-It is a C++ port of `bundle_sources.py` (same output format) with extra CMake-aware defaults.
+configs, docs) into **one `.txt` file** (or several parts) so you can throw it into an LLM quickly.
 
-* No interactive input - behaviour is controlled by a JSON config file.
+* No interactive input - behaviour is controlled by a JSON config file. (may add later)
 * Every action is logged to the console (`stdout` for info, `stderr` for warnings and errors).
 * No third-party dependencies (a tiny JSON reader is included).
 
@@ -38,7 +37,7 @@ are resolved against the working directory.
 Typical workflow: run `project_bundler` from the project folder, or keep a `bundler.json` anywhere, set
 `"project_dir"` to the project path and pass the config as an argument.
 
-Output: `claude_bundle.txt` (or `claude_bundle_1.txt`, `_2.txt`, ... when `max_kb` is set).
+Output: `project_source_bundle.txt` (or `project_source_bundle_1.txt`, `_2.txt`, ... when `max_kb` is set).
 The bundle starts with a manifest, then every file as:
 
 ```
@@ -58,7 +57,7 @@ non-UTF-8 files, files over `max_file_kb`, and earlier bundles. The exact lists 
 ## Example log
 
 ```
-[17:08:24] [INFO ] project_bundler 1.0.0 started
+[17:08:24] [INFO ] project_bundler 1.1.0 started
 [17:08:24] [INFO ] loading config: ./bundler.json
 [17:08:24] [INFO ] project: /home/me/project
 [17:08:24] [INFO ] scanning project files...
@@ -67,7 +66,7 @@ non-UTF-8 files, files over `max_file_kb`, and earlier bundles. The exact lists 
 [17:08:24] [WARN ] skip file  assets/logo.xml  (larger than 512 KB)
 [17:08:24] [WARN ] possible secret in deploy.ini (matches "password=") - review before uploading
 [17:08:24] [INFO ] 31 file(s), 118 KB, 1 skipped
-[17:08:24] [INFO ] wrote /home/me/project/claude_bundle.txt (119 KB)
+[17:08:24] [INFO ] wrote /home/me/project/project_source_bundle.txt (119 KB)
 [17:08:24] [INFO ] Done.
 ```
 
