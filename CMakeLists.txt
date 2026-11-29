@@ -5,6 +5,14 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Single self-contained executable: link the C/C++ runtime statically so the exe runs on machines
+# without Visual Studio or the VC++ Redistributable (no VCRUNTIME140*.dll, MSVCP140*.dll, ucrtbase*.dll).
+option(PROJECT_BUNDLER_STATIC_RUNTIME "Link the C/C++ runtime statically" ON)
+if(PROJECT_BUNDLER_STATIC_RUNTIME AND MSVC)
+    # /MT in Release, /MTd in Debug (must be set before the target is created)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
 add_executable(project_bundler
     src/main.cpp
     src/bundler.cpp
@@ -12,6 +20,10 @@ add_executable(project_bundler
 )
 target_include_directories(project_bundler PRIVATE src)
 target_compile_definitions(project_bundler PRIVATE PROJECT_BUNDLER_VERSION="${PROJECT_VERSION}")
+
+if(PROJECT_BUNDLER_STATIC_RUNTIME AND MINGW)
+    target_link_options(project_bundler PRIVATE -static)   # no libstdc++-6.dll / libgcc_s_seh-1.dll / libwinpthread-1.dll
+endif()
 
 if(MSVC)
     target_compile_options(project_bundler PRIVATE /W4 /utf-8)
